@@ -1,0 +1,13 @@
+/* Shop tabs, art print and original cards */
+.shop-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;border-bottom:1px solid var(--line,#d8d2c4);padding-bottom:14px}
+.shop-tabs button{font:inherit;font-weight:600;padding:10px 18px;border:1px solid var(--line,#d8d2c4);border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+.shop-tabs button[aria-selected="true"]{background:#111;border-color:#111;color:#fff}
+.shop-tabs button:focus-visible{outline:2px solid #D9541E;outline-offset:2px}
+.tab-intro{margin:0 0 22px;color:var(--text-soft,#555);max-width:60ch}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.soon-note{padding:22px;border:1px dashed var(--line,#c9c2b2);border-radius:12px;color:var(--text-soft,#555);margin:0}
+.product.art .pic{position:relative;display:block}
+.product.art .sold-badge{position:absolute;top:12px;right:12px;background:#111;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.product.art.is-sold .pic img{filter:grayscale(.6);opacity:.75}
+.qty[hidden],#qty-label[hidden],.pdp-opt[hidden]{display:none!important}
+#pdp-next:disabled{opacity:.55;cursor:not-allowed}
