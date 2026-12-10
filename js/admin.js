@@ -60,9 +60,9 @@
       return esc(peso(r.total ?? (r.price || 0) * (r.quantity || 1)));
     if (c === "quantity") return esc(r.quantity ?? 1);
     if (c === "status")
-      return `<select id="status-${esc(r.id)}" name="status-${esc(r.id)}" data-act="status" aria-label="Status">${STATUS[t].map((s) => `<option${s === r.status ? " selected" : ""}>${s}</option>`).join("")}</select>`;
+      return `<select data-act="status" name="status" autocomplete="off" aria-label="Status">${STATUS[t].map((s) => `<option${s === r.status ? " selected" : ""}>${s}</option>`).join("")}</select>`;
     if (c === "published")
-      return `<input type="checkbox" id="published-${esc(r.id)}" name="published-${esc(r.id)}" data-act="published" aria-label="Shown on site"${r.published ? " checked" : ""}>`;
+      return `<input type="checkbox" data-act="published" aria-label="Shown on site"${r.published ? " checked" : ""}>`;
     return esc(r[c]);
   }
 

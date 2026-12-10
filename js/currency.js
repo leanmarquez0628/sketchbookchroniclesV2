@@ -70,7 +70,8 @@
       if (data && data.rates && data.rates.USD) {
         const r = {};
         LIST.forEach(([c]) => {
-          if (data.rates[c]) r[c] = data.rates[c];
+          const v = Number(data.rates[c]);
+          if (isFinite(v) && v > 0 && v < 1e7) r[c] = v;
         });
         rates = Object.assign({}, FALLBACK, r);
         live = true;

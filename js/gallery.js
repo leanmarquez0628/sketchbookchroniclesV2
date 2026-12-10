@@ -54,7 +54,7 @@
               n,
             ) => `${cat === "all" && (n === 0 || slice[n - 1].category !== it.category) ? head(it) : ""}
       <figure class="art rv in" data-i="${page * PER + n}">
-        <button type="button" aria-label="Open ${esc(it.title)}"><img src="${esc(it.image_url)}" alt="${esc(it.title)} — ${esc(it.medium)}" width="800" height="1000" loading="eager" decoding="async"></button>
+        <button type="button" aria-label="Open ${esc(it.title)}"><img src="${esc(it.image_url)}" width="600" height="750" alt="${esc(it.title)} — ${esc(it.medium)}" decoding="async"></button>
         <figcaption><b>${esc(it.title)}</b><span>${esc(NAMES[it.category] || it.category)} · ${esc(it.medium)}</span></figcaption>
       </figure>`,
           )

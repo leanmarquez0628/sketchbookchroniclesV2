@@ -182,7 +182,17 @@ window.esc = (s) =>
         c
       ],
   );
-window.peso = (n) => "₱" + Number(n).toLocaleString("en-PH");
+window.peso = (n) => {
+  n = Number(n);
+  if (!isFinite(n)) n = 0;
+  return (
+    "₱" +
+    n.toLocaleString("en-PH", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    })
+  );
+};
 
 /* Hero ghost name: letters rise in, then a colour wave loops through "MIGUEL MARQUEZ" */
 (function () {
@@ -200,15 +210,14 @@ window.peso = (n) => "₱" + Number(n).toLocaleString("en-PH");
 })();
 
 /* Pictures that fail to load: retry once (cache-busted), then show a tidy placeholder instead of a broken icon */
-document.addEventListener(
-  "error",
-  (e) => {
-    const img = e.target;
+(function () {
+  function failed(img) {
     if (
       !img ||
       img.tagName !== "IMG" ||
       img.dataset.fb === "done" ||
-      img.id === "lb-img"
+      img.id === "lb-img" ||
+      img.hasAttribute("data-hide-on-error")
     )
       return;
     if (!img.dataset.fb) {
@@ -225,7 +234,24 @@ document.addEventListener(
     box.setAttribute("role", "img");
     box.setAttribute("aria-label", img.alt || "Picture unavailable");
     box.textContent = "LM.";
-    img.replaceWith(box);
-  },
-  true,
-);
+    if (img.parentNode) img.replaceWith(box);
+  }
+  document.addEventListener("error", (e) => failed(e.target), true);
+  /* Pictures that already failed before this script ran never fire a new error event, so sweep for them once the page is ready */
+  function sweep() {
+    document.querySelectorAll("img").forEach((im) => {
+      if (
+        im.complete &&
+        im.naturalWidth === 0 &&
+        im.getAttribute("src") &&
+        !/^data:/.test(im.getAttribute("src"))
+      )
+        failed(im);
+    });
+  }
+  if (document.readyState === "complete") sweep();
+  else addEventListener("load", sweep);
+  addEventListener("pageshow", (e) => {
+    if (e.persisted) sweep();
+  });
+})();
